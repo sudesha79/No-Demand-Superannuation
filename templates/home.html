@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Superannuation Management{% endblock %}
+
+{% block content %}
+  <style>
+    .btn-employee { background-color: #70a7e2; color: rgb(0, 0, 0); }
+    .btn-admin { background-color: #6c757d; color: white; }
+    .btn-toolgrib { background-color: #28a745; color: white; }
+    .btn-library { background-color: #17a2b8; color: white; }
+    .btn-dtg { background-color: #ecc758; color: black; }
+    .btn-hrm { background-color: #343a40; color: white; }
+    .btn-finance { background-color: #a589d3; color: white; }
+    .btn-recreation { background-color: #a8404a; color: white; }
+    .btn-palar { background-color: #20c997; color: white; }
+    .btn-relieving { background-color: #c968b1; color: white; }
+    .btn-final { background-color: #0d6efd; color: white; }
+
+    .btn-role {
+      border: none;
+      padding: 10px 20px;
+    }
+
+    .btn-role:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+      transition: 0.2s;
+    }
+  </style>
+
+  <div class="text-center py-5">
+    <h1>No Demand Certification for Superannuation</h1>
+
+    {% if user %}
+      {% if user.role == 'employee' %}
+        <a href="{{ url_for('employee') }}" class="btn btn-lg btn-role btn-employee mt-4">Go to Employee Submission</a>
+      {% elif user.role == 'admin' %}
+        <a href="{{ url_for('review') }}" class="btn btn-lg btn-role btn-admin mt-4">Go to HR Dashboard</a>
+      {% elif user.role == 'toolgrib' %}
+        <a href="{{ url_for('toolgrib_dashboard') }}" class="btn btn-lg btn-role btn-toolgrib mt-4">Go to Tool Grib Certification</a>
+      {% elif user.role == 'library' %}
+        <a href="{{ url_for('library_dashboard') }}" class="btn btn-lg btn-role btn-library mt-4">Go to Library Certification</a>
+      {% elif user.role == 'dtg' %}
+        <a href="{{ url_for('dtg_dashboard') }}" class="btn btn-lg btn-role btn-dtg mt-4">Go to DTG Certification</a>
+      {% elif user.role == 'hrm_estate' %}
+        <a href="{{ url_for('hrm_estate_dashboard') }}" class="btn btn-lg btn-role btn-hrm mt-4">Go to HRM Estate Certification</a>
+      {% elif user.role == 'finance' %}
+        <a href="{{ url_for('finance_dashboard') }}" class="btn btn-lg btn-role btn-finance mt-4">Go to Finance Dashboard</a>
+      {% elif user.role == 'recreation' %}
+        <a href="{{ url_for('recreation_club_dashboard') }}" class="btn btn-lg btn-role btn-recreation mt-4">Go to Recreation Club Certification</a>
+      {% elif user.role == 'palar_club' %}
+        <a href="{{ url_for('palar_club_dashboard') }}" class="btn btn-lg btn-role btn-palar mt-4">Go to Palar Club Certification</a>
+      {% elif user.role == 'relieving_dept' %}
+        <a href="{{ url_for('relieving_dept_dashboard') }}" class="btn btn-lg btn-role btn-relieving mt-4">Go to Relieving Dept Certification</a>
+      {% elif user.role == 'final_settlement' %}
+        <a href="{{ url_for('final_settlement_dashboard') }}" class="btn btn-lg btn-role btn-final mt-4">Go to Final Settlement Certification</a>
+      {% else %}
+        <p class="text-danger">Unknown role.</p>
+      {% endif %}
+      <div class="mt-3">
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+      </div>
+    {% else %}
+      <p class="lead">Please select your login role:</p>
+      <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+        <a href="{{ url_for('login', role='employee') }}" class="btn btn-lg btn-role btn-employee">Employee Login</a>
+        <a href="{{ url_for('login', role='admin') }}" class="btn btn-lg btn-role btn-admin">HR Login</a>
+        <a href="{{ url_for('login', role='toolgrib') }}" class="btn btn-lg btn-role btn-toolgrib">Tool Grib Login</a>
+        <a href="{{ url_for('login', role='library') }}" class="btn btn-lg btn-role btn-library">Library Login</a>
+        <a href="{{ url_for('login', role='dtg') }}" class="btn btn-lg btn-role btn-dtg">DTG Login</a>
+        <a href="{{ url_for('login', role='hrm_estate') }}" class="btn btn-lg btn-role btn-hrm">HRM Estate Login</a>
+        <a href="{{ url_for('login', role='finance') }}" class="btn btn-lg btn-role btn-finance">Finance Login</a>
+        <a href="{{ url_for('login', role='recreation_club') }}" class="btn btn-lg btn-role btn-recreation">Recreation Club Login</a>
+        <a href="{{ url_for('login', role='palar_club') }}" class="btn btn-lg btn-role btn-palar">Palar Club Login</a>
+        <a href="{{ url_for('login', role='relieving_dept') }}" class="btn btn-lg btn-role btn-relieving">Relieving Dept Login</a>
+        <a href="{{ url_for('login', role='final_settlement') }}" class="btn btn-lg btn-role btn-final">Final Settlement Login</a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

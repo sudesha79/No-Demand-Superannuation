@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Employee Submission - Superannuation Management{% endblock %}
+
+{% block content %}
+  <h2>Superannuation Entry Submission</h2>
+
+  <form method="POST" class="mb-5" style="max-width: 600px;">
+    <div class="mb-3">
+      <label for="name" class="form-label">EMPLOYEE NAME:</label>
+      <input id="name" name="name" type="text" class="form-control" placeholder="Full name" required />
+    </div>
+    <div class="mb-3">
+      <label for="staffNo" class="form-label">STAFF NUMBER:</label>
+      <input id="staffNo" name="staffNo" type="text" class="form-control" placeholder="Staff ID number" required />
+    </div>
+    <div class="mb-3">
+      <label for="designation" class="form-label">DESIGNATION:</label>
+      <input id="designation" name="designation" type="text" class="form-control" placeholder="Job title" required />
+    </div>
+    <div class="mb-3">
+      <label for="department" class="form-label">DEPARTMENT:</label>
+      <input id="department" name="department" type="text" class="form-control" placeholder="Department name" required />
+    </div>
+    <div class="mb-4">
+      <label for="superDate" class="form-label">SUPERANNUATION DATE:</label>
+      <input id="superDate" name="superDate" type="date" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-success">SUBMIT</button>
+  </form>
+
+  <h3>Submitted Entries Overview</h3>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Staff No.</th>
+          <th>Designation</th>
+          <th>Department</th>
+          <th>Superannuation Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+          <tr>
+            <td>{{ entry.name }}</td>
+            <td>{{ entry.staffNo }}</td>
+            <td>{{ entry.designation }}</td>
+            <td>{{ entry.department }}</td>
+            <td>{{ entry.superDate }}</td>
+            <td>
+              {% if entry.all_certifications_done_except_admin %}
+                Confirmed
+              {% else %}
+                Pending
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center">No entries submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

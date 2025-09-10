@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}HRM Estate Dashboard{% endblock %}
+
+{% block content %}
+  <h2>HRM Estate Certification Dashboard</h2>
+  {% if entries %}
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Staff No</th>
+          <th>Department</th>
+          <th>Quarters Number</th>
+          <th>Certification Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+        <tr>
+          <td>{{ entry.name }}</td>
+          <td>{{ entry.staffNo }}</td>
+          <td>{{ entry.department }}</td>
+          <td>{{ entry.quarters_number or 'Not Certified' }}</td>
+          <td>
+            {% if entry.hrm_timestamp %}
+              Certified on {{ entry.hrm_timestamp.strftime('%Y-%m-%d %H:%M') }}
+            {% else %}
+              Pending
+            {% endif %}
+          </td>
+          <td><a href="{{ url_for('hrm_estate_certify', id=entry.id) }}" class="btn btn-sm btn-primary">Certify</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No entries to certify.</p>
+  {% endif %}
+{% endblock %}

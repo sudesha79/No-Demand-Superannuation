@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}DTG Certify Entry{% endblock %}
+
+{% block content %}
+  <h2>DTG Certify Entry - {{ entry.name }}</h2>
+  <p>Certified that the employee has surrendered the PC/ e-mail/ internet/ citrix & ibapuser</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="recovery_rupees" class="form-label">Recovery towards issue of laptop Rs₹: <span class="text-danger">*</span></label>
+      <input type="number" step="0.01" class="form-control" name="recovery_rupees" id="recovery_rupees" value="{{ entry.recovery_rupees or '' }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks <span class="text-danger">*</span></label>
+      <textarea class="form-control" name="remarks" id="remarks" required>{{ entry.dtg_remarks or '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="signature" class="form-label">STAFF ID(EXECUTIVE-DTG): <span class="text-danger">*</span></label>
+      <input type="text" class="form-control" name="signature" id="signature" value="{{ entry.dtg_signature or '' }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="signature_image" class="form-label">Upload Signature with seal (optional):</label>
+      <input type="file" class="form-control" name="signature_image" id="signature_image" accept="image/*">
+      {% if entry.dtg_signature_image %}
+        <p class="mt-2">Current Signature Image:</p>
+        <img src="{{ entry.dtg_signature_image }}" alt="Signature Image" style="max-height: 150px; border: 1px solid #ccc; padding: 5px;">
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Certification</button>
+    <a href="{{ url_for('dtg_dashboard') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+{% endblock %}

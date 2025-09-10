@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Recreation Club Certification{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2>Certify Recreation Club - {{ entry.name }}</h2>
+  <p>Certified that the employee has surrendered all the books/RC materials.</p>
+  <form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks<span class="text-danger">*</span></label>
+      <textarea class="form-control" id="remarks" name="remarks" required>{{ entry.recreation_remarks or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label for="signature" class="form-label">Signature(Secretary/RC):<span class="text-danger">*</span></label>
+      <input type="text" class="form-control" id="signature" name="signature" value="{{ entry.recreation_signature or '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="signature_image" class="form-label">Signature Image (optional)</label>
+      <input class="form-control" type="file" id="signature_image" name="signature_image" accept="image/*">
+    </div>
+    <button type="submit" class="btn btn-primary">Save Certification</button>
+    <a href="{{ url_for('recreation_club_dashboard') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

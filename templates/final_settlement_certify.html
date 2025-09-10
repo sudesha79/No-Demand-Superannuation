@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Final Settlement Certification{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2>Final Settlement Certification for {{ entry.name }}</h2>
+  <p>1. Certified that the employee has surrendered Medical OP Books pertaining to Self & his/her dependents.</p>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <p>2. Certified that the employee has surrendered his/her Identity cum attendance card</p>
+      <label for="surrender_time" class="form-label">Surrendered At <span class="text-danger">*</span></label>
+      <input type="time" id="surrender_time" name="surrender_time" class="form-control" required value="{{ entry.final_time or '' }}">
+    </div>
+    <div class="mb-3">
+      <label for="surrender_date" class="form-label">Surrendered On <span class="text-danger">*</span></label>
+      <input type="date" id="surrender_date" name="surrender_date" class="form-control" required value="{{ entry.final_date or '' }}">
+    </div>
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks<span class="text-danger">*</span></label>
+      <textarea id="remarks" name="remarks" class="form-control" required>{{ entry.final_remarks or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label for="signature" class="form-label">Signature (Executive/Final Settlement)<span class="text-danger">*</span></label>
+      <input type="text" id="signature" name="signature" class="form-control" required value="{{ entry.final_signature or '' }}">
+    </div>
+    <div class="mb-3">
+      <label for="signature_image" class="form-label">Signature Image (optional)</label>
+      <input type="file" id="signature_image" name="signature_image" class="form-control" accept="image/*">
+      {% if entry.final_signature_image %}
+      <img src="{{ entry.final_signature_image }}" alt="Signature Image" style="max-height: 100px; margin-top:10px;">
+      {% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary">Save Certification</button>
+    <a href="{{ url_for('final_settlement_dashboard') }}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

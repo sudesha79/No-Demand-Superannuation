@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">Finance/Estt Certification for <strong>{{ entry.name }}</strong></h2>
+  <p>Certified that the following amount(s) is/are outstanding against the individual: </p>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    <div class="mb-3">
+      <label for="ta_advance" class="form-label">TA Advance Amount (Rs): <span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="ta_advance"
+        name="ta_advance"
+        class="form-control"
+        value="{{ entry.ta_advance or '' }}"
+        min="0"
+        step="1"
+        placeholder="Enter TA advance amount"
+        required
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="festival_advance" class="form-label">Festival Advance Amount (Rs):<span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="festival_advance"
+        name="festival_advance"
+        class="form-control"
+        value="{{ entry.festival_advance or '' }}"
+        min="0"
+        step="1"
+        required
+        placeholder="Enter festival advance amount"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="medical_advance" class="form-label">Medical Advance Amount (Rs):<span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="medical_advance"
+        name="medical_advance"
+        class="form-control"
+        value="{{ entry.medical_advance or '' }}"
+        min="0"
+        step="1"
+        required
+        placeholder="Enter medical advance amount"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="dept_advance" class="form-label">Department Advance Amount (Rs):<span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="dept_advance"
+        name="dept_advance"
+        class="form-control"
+        value="{{ entry.dept_advance or '' }}"
+        min="0"
+        step="1"
+        required
+        placeholder="Enter department advance amount"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="mobile_handset_reimb" class="form-label">Reimbursement of Mobile Handset (Rs):<span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="mobile_handset_reimb"
+        name="mobile_handset_reimb"
+        class="form-control"
+        value="{{ entry.mobile_handset_reimb or '' }}"
+        min="0"
+        step="1"
+        required
+        placeholder="Enter mobile handset reimbursement"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="furniture_amount" class="form-label">Furniture Amount (Rs):<span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="furniture_amount"
+        name="furniture_amount"
+        class="form-control"
+        value="{{ entry.furniture_amount or '' }}"
+        min="0"
+        step="1"
+        required
+        placeholder="Enter furniture amount"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="furnishing_amount" class="form-label">Furnishing Amount (Rs):<span class="text-danger">*</span></label>
+      <input
+        type="number"
+        id="furnishing_amount"
+        name="furnishing_amount"
+        class="form-control"
+        value="{{ entry.furnishing_amount or '' }}"
+        min="0"
+        step="1"
+        required
+        placeholder="Enter furnishing amount"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="laptop_details" class="form-label">Details of Laptop Issued:<span class="text-danger">*</span></label>
+      <textarea
+        id="laptop_details"
+        name="laptop_details"
+        class="form-control"
+        rows="3"
+        required
+        placeholder="Enter laptop details"
+      >{{ entry.laptop_details or '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks:<span class="text-danger">*</span></label>
+      <textarea
+        id="remarks"
+        name="remarks"
+        class="form-control"
+        rows="3"
+        required
+        placeholder="Enter remarks"
+      >{{ entry.finance_remarks or '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="signature" class="form-label">Signature (Executive/Finance(Estt)):<span class="text-danger">*</span></label>
+      <input
+        type="text"
+        id="signature"
+        name="signature"
+        class="form-control"
+        value="{{ entry.finance_signature or '' }}"
+        required
+        placeholder="Enter signature or initials"
+      >
+    </div>
+
+    <div class="mb-3">
+      <label for="signature_image" class="form-label">Upload Signature Image (optional):</label>
+      <input
+        type="file"
+        id="signature_image"
+        name="signature_image"
+        class="form-control"
+        accept="image/*"
+      >
+      {% if entry.finance_signature_image %}
+      <div class="mt-2">
+        <p>Current Signature Image:</p>
+        <img src="{{ url_for('static', filename='uploads/' ~ entry.finance_signature_image) }}" alt="Signature Image" style="max-height: 150px; border: 1px solid #ccc; padding: 5px;">
+      </div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-success">Submit</button>
+    <a href="{{ url_for('finance_dashboard') }}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}

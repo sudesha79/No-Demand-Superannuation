@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ role | capitalize }} Login - Superannuation Management{% endblock %}
+
+{% block content %}
+  <div class="mx-auto" style="max-width: 400px;">
+    <h2 class="mb-4 text-center">{{ role | capitalize }} Login</h2>
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input id="username" class="form-control" type="text" name="username" required autofocus />
+      </div>
+      <div class="mb-4">
+        <label for="password" class="form-label">Password</label>
+        <input id="password" class="form-control" type="password" name="password" required />
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Log In</button>
+    </form>
+
+    <p class="mt-3 text-center"><a href="{{ url_for('home') }}">Back to Home</a></p>
+  </div>
+{% endblock %}

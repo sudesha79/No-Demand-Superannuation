@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Relieving Department Certification{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2>Relieving Department Certification for {{ entry.name }}</h2>
+  <p>Certified that the employee has surrendered all office equipments/dept. mobile phone.</p><br></br>
+  <p>Also as on individual/ custodian/approving authority, he/she has closed/settled all the returnable (material) gate passes made during his/her official.</p>
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks<span class="text-danger">*</span></label>
+      <textarea id="remarks" name="remarks" class="form-control" required>{{ entry.relieving_remarks or '' }}</textarea>
+    </div>
+    <div class="mb-3">
+      <label for="signature" class="form-label">Signature(Controlling Officer):<span class="text-danger">*</span></label>
+      <input type="text" id="signature" name="signature" class="form-control" required value="{{ entry.relieving_signature or '' }}">
+    </div>
+    <div class="mb-3">
+      <label for="signature_image" class="form-label">Signature Image (optional)</label>
+      <input type="file" id="signature_image" name="signature_image" class="form-control">
+      {% if entry.relieving_signature_image %}
+      <img src="{{ entry.relieving_signature_image }}" alt="Signature Image" style="max-height: 100px; margin-top:10px;">
+      {% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary">Save Certification</button>
+    <a href="{{ url_for('relieving_dept_dashboard') }}" class="btn btn-secondary">Back</a>
+  </form>
+</div>
+{% endblock %}

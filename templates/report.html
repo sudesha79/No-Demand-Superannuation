@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Final No Due Report{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4 text-center">Final No Due Report</h2>
+
+  <!-- Filter Form -->
+  <form method="POST" class="row g-3">
+    <div class="col-md-4">
+      <label for="from_date" class="form-label">From Date:</label>
+      <input type="date" name="from_date" class="form-control" required>
+    </div>
+    <div class="col-md-4">
+      <label for="to_date" class="form-label">To Date:</label>
+      <input type="date" name="to_date" class="form-control" required>
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+  </form>
+
+  <!-- Results -->
+  {% if entries %}
+    <div class="table-responsive mt-4">
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Staff No.</th>
+            <th>Designation</th>
+            <th>Department</th>
+            <th>Superannuation Date</th>
+            <th>Final Settled Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for entry in entries %}
+            <tr>
+              <td>{{ entry.name }}</td>
+              <td>{{ entry.staffNo }}</td>
+              <td>{{ entry.designation }}</td>
+              <td>{{ entry.department }}</td>
+              <td>{{ entry.superDateFormatted }}</td>
+              <td>{{ entry.final_timestamp.strftime('%d-%m-%Y %H:%M:%S') if entry.final_timestamp else '' }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif request.method == 'POST' %}
+    <div class="alert alert-info mt-4">No entries found for the selected date range.</div>
+  {% endif %}
+</div>
+{% endblock %}

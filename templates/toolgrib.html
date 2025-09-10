@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Tool Grib Certification - Superannuation Management{% endblock %}
+
+{% block content %}
+  <h2>Tool Grib Certification for {{ entry.name }}</h2>
+  <p>Certified that the employee has surrendered the tools / accessories.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data" style="max-width: 600px;">
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks <span class="text-danger">*</span></label>
+      <textarea id="remarks" name="remarks" class="form-control" rows="4" required>{{ entry.remarks or "" }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="signature" class="form-label">STAFF ID(EXECUTIVE/IN CHARGE-TOOL GRIB):<span class="text-danger">*</span></label>
+      <input id="signature" name="signature" type="text" class="form-control" value="{{ entry.signature or '' }}" required />
+    </div>
+
+    <div class="mb-4">
+      <label for="signature_image" class="form-label">Upload Signature with seal (optional):</label>
+      <input id="signature_image" name="signature_image" type="file" accept="image/*" class="form-control" />
+      {% if entry.signature_image %}
+        <div class="mt-2">
+          <p>Current Signature Image:</p>
+          <img src="{{ entry.signature_image }}" alt="Signature Image" style="max-width: 200px; border: 1px solid #ccc; padding: 5px;" />
+        </div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Certification</button>
+    <a href="{{ url_for('review') }}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Library Certification for {{ entry.name }}{% endblock %}
+{% block content %}
+<div class="container my-5">
+  <h2>Library Certification for {{ entry.name }}</h2>
+  <p>Certified that the employee has surrendered all the books/journals</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="remarks" class="form-label">Remarks <span class="text-danger">*</span></label>
+      <textarea name="remarks" id="remarks" class="form-control" rows="3" required>{{ entry.library_remarks or '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label for="signature" class="form-label">STAFF ID(EXECUTIVE/IN CHARGE-LIBRARY): <span class="text-danger">*</span></label>
+      <input type="text" name="signature" id="signature" class="form-control" value="{{ entry.library_signature or '' }}" required />
+    </div>
+
+    <div class="mb-3">
+      <label for="signature_image" class="form-label">Upload Signature with seal (optional):</label>
+      <input type="file" name="signature_image" id="signature_image" accept="image/*" class="form-control" />
+      {% if entry.library_signature_image %}
+        <div class="mt-2">
+          <p>Current Signature Image:</p>
+          <img src="{{ entry.library_signature_image }}" alt="Library Signature Image" style="max-width: 200px; border: 1px solid #ccc; padding: 5px;" />
+        </div>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Certification</button>
+    <a href="{{ url_for('library_dashboard') }}" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+{% endblock %}
